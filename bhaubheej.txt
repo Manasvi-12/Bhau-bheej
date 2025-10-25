@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Happy Bhau-Beej 2025 💛</title>
+<meta name="theme-color" content="#dc143c" />
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root{
+  --gold:#ffd75a;
+  --ring:#ffcc7a;
+  --text:#5a3300;
+}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box;margin:0;padding:0}
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--text);
+  background: #dc143c url('download.jpeg') center/cover no-repeat fixed;
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ---------- Sparkle Background ---------- */
+#sparkles-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ---------- Hero ---------- */
+header.hero{
+  position:relative;z-index:2;text-align:center;padding:60px 18px 36px;
+}
+.hero h1{
+  font-size:clamp(28px,6vw,44px);
+  margin:0 0 10px;color:var(--gold);
+  text-shadow:0 0 8px rgba(255,215,100,.6);
+}
+.hero p.sub{
+  margin:0 auto;max-width:720px;line-height:1.6;
+  color:#fff7e0;text-shadow:0 0 4px rgba(255,255,255,.25);
+}
+.hero .divider{
+  width:min(240px,60vw);height:6px;margin:22px auto 0;border-radius:999px;
+  background:linear-gradient(90deg,#ffcc66,#fff0a5,#ffcc66);
+  box-shadow:0 0 10px rgba(255,220,120,.6);
+}
+
+/* ---------- Message ---------- */
+.message{
+  position:relative;z-index:1;max-width:900px;margin:26px auto 10px;padding:24px 20px;
+  background:linear-gradient(180deg,#fff9d9,#fff3a5);
+  border:1.5px solid var(--ring);border-radius:18px;text-align:center;
+  box-shadow:0 6px 20px rgba(255,210,90,.4);
+}
+.message h2{color:var(--gold);margin-bottom:10px;}
+.message p{line-height:1.7;color:var(--text);font-weight:500;}
+
+/* ---------- Gallery ---------- */
+section.gallery{
+  position:relative;z-index:1;padding:24px 14px 40px;
+  max-width:1200px;margin:0 auto;
+}
+section.gallery h3{
+  text-align:center;color:var(--gold);
+  margin:6px 0 16px;font-size:clamp(20px,3.5vw,26px);
+  text-shadow:0 0 6px rgba(255,230,160,.7);
+}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr);} }
+@media(max-width:520px){.grid{grid-template-columns:1fr;} }
+.card{
+  background:#fffef5;border:1px solid var(--ring);border-radius:14px;overflow:hidden;
+  box-shadow:0 6px 16px rgba(0,0,0,.2);transition:transform .18s ease;
+}
+.thumb{aspect-ratio:4/3;width:100%;object-fit:cover;display:block;cursor:pointer;transition:transform .25s ease;}
+.card:hover{transform:translateY(-2px);}
+.card:hover .thumb{transform:scale(1.03);}
+.cap{padding:10px 12px;font-size:.98rem;text-align:center;background:rgba(255,240,180,.9);color:#4a2400;}
+
+/* ---------- Blessings Box ---------- */
+footer .bless {
+  background: linear-gradient(180deg, #fff7c2, #ffefa3);
+  border: 1.5px solid var(--ring);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(255,210,90,0.4);
+  text-align: center;
+  max-width: 950px;
+  margin: 20px auto;
+  padding: 18px;
+  animation: glow 3s ease-in-out infinite alternate;
+}
+footer .bless h3 {color: var(--gold);margin-bottom: 10px;font-size: 1.3rem;}
+footer .bless p {margin: 6px 0;color: var(--text);font-weight: 500;}
+@keyframes glow {
+  from { box-shadow: 0 0 10px rgba(255,215,100,0.3); }
+  to   { box-shadow: 0 0 25px rgba(255,215,100,0.8); }
+}
+
+/* ---------- Footer ---------- */
+.footer-note {
+  margin-top: 24px;
+  color: #fffbe8;
+  font-size: 0.95rem;
+  text-align: center;
+}
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 30px 10px;
+  background: #4a0000;
+  border-top: 2px solid var(--ring);
+}
+
+/* ---------- Lightbox ---------- */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 100;
+  padding: 20px;
+}
+.lightbox.active {display: flex;animation: fadeIn 0.3s ease-in-out;}
+.lightbox img {
+  max-width: 90%;
+  max-height: 75%;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(255,255,255,0.4);
+  animation: zoomIn 0.3s ease;
+}
+.lightbox span {
+  position: absolute;
+  top: 15px;right: 25px;
+  font-size: 38px;
+  color: #fff;cursor: pointer;font-weight: bold;
+}
+.lightbox span:hover { color: #ffd75a; }
+.lightbox .caption {
+  margin-top: 15px;
+  color: #ffeaa7;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 80%;
+}
+@keyframes zoomIn {from {transform: scale(0.8);opacity: 0;} to {transform: scale(1);opacity: 1;}}
+@keyframes fadeIn {from {opacity: 0;} to {opacity: 1;}}
+</style>
+</head>
+<body>
+
+<canvas id="sparkles-canvas"></canvas>
+
+<header class="hero">
+  <h1>💛 Happy Bhau-Beej 2025 💛</h1>
+  <p class="sub">Celebrating the bond that lights up every heart in our family.</p>
+  <div class="divider"></div>
+</header>
+
+<section class="message">
+  <h2>A Note from all the Sisters 💌</h2>
+  <p>
+    To all my brothers — thank you for being my biggest blessings.<br>
+    No matter how much we fight, tease, or joke, you’ll always be my favorite people in the world.<br>
+    May this Bhau-Beej bring endless happiness, success, and peace to your lives.<br>
+    Our bond is my treasure, today and always. 💛
+  </p>
+</section>
+
+<section class="gallery">
+  <h3>📸 Our Memories Together</h3>
+  <div class="grid">
+
+    <div class="card"><img class="thumb" src="https://i.ibb.co/Vp9Pjkrv/vaishu.jpg"><div class="cap">With a heart full of prayers and hands full of light 💫 doing the Bhau Beej aarti — a moment of pure love, blessings, and tradition.</div></div>
+    <div class="card"><img class="thumb" src="https://i.ibb.co/MDLYdwbB/archu-2.jpg"><div class="cap">Tilak, sweets, and smiles — making the Bhau Beej ritual extra special. Every gesture filled with love and gratitude ❤️</div></div>
+    <div class="card"><img class="thumb" src="https://i.ibb.co/WNsYg6Pz/archu.jpg"><div class="cap">A sister’s thread of love — tying rakhi with all her warmth and blessings. A timeless moment of love and protection 🪔</div></div>
+    <div class="card"><img class="thumb" src="https://i.ibb.co/yn9SYSNM/vaishu-2.jpg"><div class="cap">A sister’s blessings are the most precious gift 💛 sharing love, laughter, and warmth this Bhau Beej.</div></div>
+    <div class="card"><img class="thumb" src="https://i.ibb.co/SDGJZnpZ/cousins.jpg"><div class="cap">The next generation of love and laughter 🌸 Together we create memories that last forever! #CousinCrew #BhauBeejFun</div></div>
+    <div class="card"><img class="thumb" src="https://i.ibb.co/PZjmJ2YY/shilpa-5.jpg"><div class="cap">A sacred bond wrapped in a thread — tying rakhi with love, laughter, and lifelong blessings 💫</div></div>
+    <div class="card"><img class="thumb" src="https://i.ibb.co/fzQyzs6F/shilpa.jpg"><div class="cap">With the traditional aarti thali — the moment where love, respect, and tradition come together beautifully 🪔</div></div>
+    <div class="card"><img class="thumb" src="https://i.ibb.co/YBx30H3N/archu-3.jpg"><div class="cap">Sweetness in every moment — feeding laddoo after tying rakhi, sealing the bond with love and laughter 💛</div></div>
+    <div class="card"><img class="thumb" src="https://i.ibb.co/zWkWCDbr/archu-4.jpg"><div class="cap">A sister’s blessing is a lifetime of protection and prayers 💛 showering her brother with love and blessings this Bhau Beej.</div></div>
+    <div class="card"><img class="thumb" src="https://i.ibb.co/S4qX999V/vaishu-3.jpg"><div class="cap">Tilak that carries love, care, and blessings 🌸 celebrating Bhau Beej with a smile that says it all.</div></div>
+    <div class="card"><img class="thumb" src="https://i.ibb.co/ZRXyJTCd/shilpa-3.jpg"><div class="cap">Rituals that connect hearts 💫 completing the aarti with devotion and affection — a sister’s love in its purest form.</div></div>
+    <div class="card"><img class="thumb" src="https://i.ibb.co/ymBhKNhw/Whats-App-Image-2025-10-25-at-18-18-36-663b5907.jpg"><div class="cap">When family comes together, every moment becomes a festival 💕 Blessed to celebrate Bhau Beej surrounded by love, laughter, and tradition.</div></div>
+    <div class="card"><img class="thumb" src="https://i.ibb.co/2mySFHr/shilpa-4.jpg"><div class="cap">With folded hands and full hearts 💛 A sister’s blessings are worth more than a thousand gifts. Bhau Beej love in its truest sense.</div></div>
+    <div class="card"><img class="thumb" src="https://i.ibb.co/NXtBLk1/vaishu-4.jpg"><div class="cap">Touching her feet, seeking blessings — a beautiful symbol of love, respect, and bond that lasts forever 🌼</div></div>
+    <div class="card"><img class="thumb" src="https://i.ibb.co/bjG0kLmT/sanchu.jpg"><div class="cap">A simple thread, infinite emotions 💞 Sanchu tying rakhi with love and laughter, celebrating the timeless sibling bond.</div></div>
+    <div class="card"><img class="thumb" src="https://i.ibb.co/0jKw37QC/sanchu-2.jpg"><div class="cap">Sweet rituals, sweeter memories 💫 Every bite filled with love and laughter — Bhau Beej done right!</div></div>
+    <div class="card"><img class="thumb" src="https://i.ibb.co/8LWF8XD1/manu.jpg"><div class="cap">Manu carrying forward the tradition with grace and happiness 🌿 A perfect Bhau Beej moment full of light and love.</div></div>
+    <div class="card"><img class="thumb" src="https://i.ibb.co/s9jzhFMM/manu-2.jpg"><div class="cap">A sister’s thread tied with love, prayers, and a touch of laughter 💫 The younger ones carrying forward the Bhau Beej tradition beautifully.</div></div>
+    <div class="card"><img class="thumb" src="https://i.ibb.co/GfPtZ9xj/swara.jpg"><div class="cap">Swara keeping the festive spirit alive 💜 A heartfelt moment of blessings, light, and love this Bhau Beej.</div></div>
+    <div class="card"><img class="thumb" src="https://i.ibb.co/23QSM2S6/swara-2.jpg"><div class="cap">Sweet rituals and sweeter bonds 💞 Swara sharing love and laughter with her brothers on this special Bhau Beej day.</div></div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="bless">
+    <h3>💬 Family Blessings</h3>
+    <p>“May your bond always shine brighter than any diya.” — Mom & Dad</p>
+    <p>“You all are proof that love and laughter run in our family.” — Grandma</p>
+    <p>“Stay close, stay caring, and never stop making memories.” — Everyone 💛</p>
+  </div>
+  <div class="footer-note">
+    Because having a brother means never facing the world alone.<br>
+    <small>Made with love by <strong>@celebratewithus.web</strong></small>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <span id="closeBtn">&times;</span>
+  <img id="lightboxImg" src="" alt="enlarged image">
+  <div class="caption" id="lightboxCap"></div>
+</div>
+
+<script>
+/* ✨ Sparkle Background Animation */
+(function(){
+  const c=document.getElementById('sparkles-canvas'),x=c.getContext('2d');
+  let W,H;function resize(){W=innerWidth;H=innerHeight;c.width=W;c.height=H;}
+  resize();addEventListener('resize',resize);
+  const dots=[];
+  for(let i=0;i<120;i++)
+    dots.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2,a:Math.random(),v:0.3+Math.random()*0.5});
+  function loop(){
+    x.clearRect(0,0,W,H);
+    dots.forEach(d=>{
+      d.y+=d.v;if(d.y>H)d.y=0;
+      x.beginPath();x.arc(d.x,d.y,d.r,0,Math.PI*2);
+      x.fillStyle=`rgba(255,255,200,${0.2+Math.random()*0.8})`;
+      x.fill();
+    });
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* 🖼 Lightbox Popup */
+const lb=document.getElementById('lightbox');
+const lbImg=document.getElementById('lightboxImg');
+const lbCap=document.getElementById('lightboxCap');
+document.querySelectorAll('.thumb').forEach(img=>{
+  img.addEventListener('click',()=>{
+    lbImg.src=img.src;
+    lbCap.textContent=img.nextElementSibling?img.nextElementSibling.textContent:'';
+    lb.classList.add('active');
+  });
+});
+document.getElementById('closeBtn').addEventListener('click',()=>lb.classList.remove('active'));
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('active');});
+</script>
+
+</body>
+</html>
